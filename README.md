@@ -9,6 +9,25 @@
 
 ---
 
+## ⚠️ Scope: Strategy Tester only
+
+This project is a **Chrome extension that scrapes the DOM of TradingView's
+Strategy Tester** (the "List of Trades" tab inside a backtest). It does
+**not** capture live trades placed through TradingView's chart panel, nor
+trades placed through TradingView's PaperTrading account, nor trades placed
+through any TradingView-integrated broker — those go through TV's broker
+API, never through the Strategy Tester table.
+
+If you need any of these, use a different approach:
+
+| You want | Use |
+| --- | --- |
+| Backtest signals → MT5 (this repo) | this Chrome-extension bridge |
+| TV PaperTrading / OANDA-on-TV / FXCM-on-TV → MT5 / cTrader (live or paper) | the [`flocom/tradingview-to-metatrader5`](https://github.com/flocom/tradingview-to-metatrader5) mitmproxy interceptor — it captures TV's actual broker API, which is the only place those trades exist |
+| Same as above + multi-slave copy fan-out (MT4 + MT5 + cTrader) | the [`cascada/cascada_addon.py`](https://github.com/flocom/tradingview-to-metatrader5/tree/main/cascada) sidecar paired with [Cascada](https://github.com/flocom/Cascada) — TV becomes a master account, Cascada handles the per-slave copy rules including pip-difference correction |
+
+---
+
 ## 🌟 Why This Project is Different
 
 ### ✨ **ABSOLUTELY FREE - NO TRADINGVIEW PREMIUM NEEDED!**
@@ -344,6 +363,3 @@ It helps others discover this free alternative to paid services.
 
 ### 🚨 Important Note
 This is an **independent project** and is **not affiliated** with TradingView, MetaQuotes, or MetaTrader 5.
-
-
-
